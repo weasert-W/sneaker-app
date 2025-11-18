@@ -23,14 +23,18 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Column(
-        children: [
-           Text('Arro', style: TextStyle(
-            fontSize: 40,
-            fontWeight: FontWeight.bold
-          ))
-        ],
-        )
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              'Arro',
+              style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
+            )
+          ],
+        ),
+      )
     );
   }
 }

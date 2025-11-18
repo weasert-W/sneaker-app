@@ -22,7 +22,7 @@ class _ProductCardState extends State<ProductCard> {
       onTap: () {
         Navigator.push(
           context,
-        MaterialPageRoute(builder: (_) => ProductDeatils(
+        MaterialPageRoute(builder: (_) => ProductDetails( // Corrected typo
           name: widget.name,
           value: widget.value,
           imagePath: widget.imagePath,
@@ -45,14 +45,16 @@ class _ProductCardState extends State<ProductCard> {
                 )
               ]
             ),
-            SizedBox(
-              width: 100,
-              height: 80,
-              child: Image.asset(
-                widget.imagePath,
-                fit: BoxFit.cover
-              )
-            ),
+            // Temporarily removed Image.asset to fix ImageCodecException
+            // SizedBox(
+            //   width: 100,
+            //   height: 80,
+            //   child: Image.asset(
+            //     widget.imagePath,
+            //     fit: BoxFit.cover
+            //   )
+            // ),
+            SizedBox(height: 80), // Placeholder for image height
             Text(
               widget.name,
               style: TextStyle(

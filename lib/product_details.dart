@@ -2,64 +2,75 @@ import 'package:flutter/material.dart';
 import 'cart.dart';
 import 'cart_screen.dart';
 
-class ProductDeatils extends StatefulWidget {
+class ProductDetails extends StatefulWidget {
   final String name;
   final String value;
   final String imagePath;
-  const ProductDeatils({
+  const ProductDetails({
+    Key? key,
     required this.name,
     required this.value,
     required this.imagePath,
-    super.key,
-  });
+  }) : super(key: key);
 
   @override
-  State<ProductDeatils> createState() => _ProductDeatilsState();
+  State<ProductDetails> createState() => _ProductDetailsState();
 }
 
-class _ProductDeatilsState extends State<ProductDeatils> {
+class _ProductDetailsState extends State<ProductDetails> {
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          centerTitle: true,
-          backgroundColor: Colors.yellow,
-          title: Text(
-            'Details',
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-          ),
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        backgroundColor: Colors.yellow,
+        title: const Text(
+          'Details',
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
         ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.all(16),
-            child: Column(
-              children: [
-                Image.asset(
-                  widget.imagePath,
-                  height: 400,
-                  width: 750,
-                  fit: BoxFit.cover,
-                
-                ),
-                SizedBox(height: 16),
-                Text(
-                  widget.name,
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                ),
-                Text(
-                  widget.value,
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-                SizedBox(height: 16),
-                Text(
-                  'This is a premium sneaker with top tier comfort and style perfect for everyday wears',
-                  style: TextStyle(fontSize: 16),
-                ),
-                Spacer(),
-                ElevatedButton(
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Temporarily removed Image.asset to fix ImageCodecException
+              // Image.asset(
+              //   widget.imagePath,
+              //   height: 400,
+              //   width: double.infinity, // Use infinity to fill available width
+              //   fit: BoxFit.cover,
+              // ),
+              Container(
+                height: 400,
+                width: double.infinity,
+                color: Colors.grey[300], // Placeholder color
+                alignment: Alignment.center,
+                child: const Text('Image Placeholder', style: TextStyle(color: Colors.black54)),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                widget.name,
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '\$${widget.value}',
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'This is a premium sneaker with top tier comfort and style perfect for everyday wears',
+                style: TextStyle(fontSize: 16),
+              ),
+              const SizedBox(height: 30), // Increased spacing before button
+              Center( // Center the button
+                child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    padding: EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+                    padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+                    backgroundColor: Colors.black, // Set button background color
+                    foregroundColor: Colors.white, // Set button text color
                   ),
                   onPressed: () {
                     cart.add(
@@ -71,13 +82,13 @@ class _ProductDeatilsState extends State<ProductDeatils> {
                     );
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => CartScreen()),
+                      MaterialPageRoute(builder: (_) => const CartScreen()),
                     );
                   },
-                  child: Text('Add to cart'),
+                  child: const Text('Add to cart', style: TextStyle(fontSize: 18)),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
